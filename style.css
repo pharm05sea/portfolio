@@ -37,3 +37,9 @@ h1 { font-size: 30px; color: var(--ink); letter-spacing: -.8px; line-height: 1.2
 .proposal h3 { font-size: 14px; color: var(--ink); margin: 16px 0 6px; }
 .proposal ul { padding-left: 18px; margin: 0; font-size: 14px; }
 .fineprint { margin-top: 20px; font-size: 12px; color: var(--dim); text-align: center; }
+
+/* 7주 — 카드 자세히(선택 필드 detail) */
+.detail{margin:8px 0;font-size:13px}
+.detail summary{cursor:pointer;color:#555}
+.detail dt{font-weight:700;margin-top:6px}
+.detail dd{margin:2px 0 0}

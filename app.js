@@ -17,6 +17,10 @@
           <h3>${esc(c.title)}</h3>
           <p class="line">${esc(c.line)}</p>
           <div class="judge"><b>내가 내린 판단</b>${esc(c.judgment)}</div>
+          ${c.detail ? `<details class="detail"><summary>자세히 — 문제 · 자료 · 판단 기준 · 검증 · 측정된 효과</summary><dl>
+            ${[["문제", c.detail.problem], ["사용 자료", c.detail.data], ["판단 기준", c.detail.criteria], ["선택한 개선", c.detail.choice],
+               ["구현 기능", (c.detail.features || []).join(" / ")], ["검증 결과", c.detail.verification], ["측정된 업무 효과", c.detail.effect], ["현재 상태", c.detail.status]]
+              .filter(x => x[1]).map(x => `<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join("")}</dl></details>` : ""}
           <div class="ai">${(c.ai || []).map(a => `<span>${esc(a)}</span>`).join("")}</div>
           ${c.url ? `<a class="go" href="${esc(c.url)}" target="_blank" rel="noopener">써 보기 →</a>`
                   : `<span class="go off">링크를 넣으십시오</span>`}
