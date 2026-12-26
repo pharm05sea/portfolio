@@ -8,7 +8,7 @@
     $("#owner").textContent = P.owner;
     $("#headline").textContent = P.headline;
     $("#intro").textContent = P.intro;
-    const slots = Array.from({ length: 8 }, (_, i) => P.cards.find(c => c.week === i + 1));
+    const slots = Array.from({ length: 9 }, (_, i) => P.cards.find(c => c.week === i + 1));
     $("#cards").innerHTML = slots.map((c, i) => c ? `
       <article class="card">
         ${c.img ? `<img src="${esc(c.img)}" alt="${esc(c.title)} 화면" loading="lazy">` : `<div class="noimg">${i + 1}주</div>`}
@@ -22,8 +22,7 @@
                ["구현 기능", (c.detail.features || []).join(" / ")], ["검증 결과", c.detail.verification], ["측정된 업무 효과", c.detail.effect], ["현재 상태", c.detail.status]]
               .filter(x => x[1]).map(x => `<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join("")}</dl></details>` : ""}
           <div class="ai">${(c.ai || []).map(a => `<span>${esc(a)}</span>`).join("")}</div>
-          ${c.url ? `<a class="go" href="${esc(c.url)}" target="_blank" rel="noopener">써 보기 →</a>`
-                  : `<span class="go off">링크를 넣으십시오</span>`}
+          ${c.url ? `<a class="go" href="${esc(c.url)}" target="_blank" rel="noopener">써 보기 →</a>` : ""}
         </div>
       </article>` : `
       <article class="card empty"><div class="noimg">${i + 1}주</div>
