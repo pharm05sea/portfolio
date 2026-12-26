@@ -3,7 +3,7 @@
   "use strict";
   const $ = s => document.querySelector(s);
   const esc = v => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const film = c => /\.mp4$/i.test(c.url);   // 영상 카드: «영상 보기»로 적고, 그림을 눌러도 재생된다
+  const film = c => /\.mp4$/i.test(c.url);   // 영상 카드: 그림 대신 영상을 넣어 카드 안에서 바로 재생한다
 
   fetch("portfolio.json").then(r => r.json()).then(P => {
     $("#owner").textContent = P.owner;
@@ -11,8 +11,8 @@
     $("#intro").textContent = P.intro;
     const slots = Array.from({ length: 9 }, (_, i) => P.cards.find(c => c.week === i + 1));
     $("#cards").innerHTML = slots.map((c, i) => c ? `
-      <article class="card">
-        ${c.img ? `<img src="${esc(c.img)}" alt="${esc(c.title)} 화면" loading="lazy">` : `<div class="noimg">${i + 1}주</div>`}
+      <article class="card${film(c) ? " film" : ""}">
+        ${film(c) ? `<div class="screen"><video src="${esc(c.url)}" poster="${esc(c.poster || c.img)}" aria-label="${esc(c.title)}" controls playsinline preload="none"></video><button type="button" class="play" aria-label="영상 재생"></button></div>` : c.img ? `<img src="${esc(c.img)}" alt="${esc(c.title)} 화면" loading="lazy">` : `<div class="noimg">${i + 1}주</div>`}
         <div class="body">
           <div class="wk">${c.week}주</div>
           <h3>${esc(c.title)}</h3>
@@ -23,11 +23,17 @@
                ["구현 기능", (c.detail.features || []).join(" / ")], ["검증 결과", c.detail.verification], ["측정된 업무 효과", c.detail.effect], ["현재 상태", c.detail.status]]
               .filter(x => x[1]).map(x => `<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join("")}</dl></details>` : ""}
           <div class="ai">${(c.ai || []).map(a => `<span>${esc(a)}</span>`).join("")}</div>
-          ${c.url ? `<a class="go${film(c) ? " film" : ""}" href="${esc(c.url)}" target="_blank" rel="noopener">${film(c) ? "영상 보기" : "써 보기"} →</a>` : ""}
+          ${c.url ? `<a class="go" href="${esc(c.url)}" target="_blank" rel="noopener">${film(c) ? "영상만 크게 보기" : "써 보기"} →</a>` : ""}
         </div>
       </article>` : `
       <article class="card empty"><div class="noimg">${i + 1}주</div>
         <div class="body"><h3>아직</h3><p class="line muted">이 주가 끝나면 한 칸을 채웁니다</p></div></article>`).join("");
+    document.querySelectorAll(".screen").forEach(s => {
+      const v = s.querySelector("video"), b = s.querySelector("button");
+      b.onclick = () => v.play().catch(() => {});
+      v.onplay = () => { b.hidden = true; };
+      v.onended = () => { b.hidden = false; };
+    });
 
     const p = P.proposal;
     if (p) {

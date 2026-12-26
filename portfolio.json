@@ -125,7 +125,8 @@
         "Claude Code"
       ],
       "url": "video/w9.mp4",
-      "img": "img/w9.png"
+      "img": "img/w9.png",
+      "poster": "img/w9_wide.jpg"
     }
   ],
   "proposal": null
