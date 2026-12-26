@@ -43,3 +43,8 @@ h1 { font-size: 30px; color: var(--ink); letter-spacing: -.8px; line-height: 1.2
 .detail summary{cursor:pointer;color:#555}
 .detail dt{font-weight:700;margin-top:6px}
 .detail dd{margin:2px 0 0}
+
+/* 9주 — 영상 카드: 누르는 자리를 그림 위까지 넓히고 재생 표시를 얹는다 */
+.card{position:relative}
+.film::before{content:"";position:absolute;left:12px;top:12px;width:116px;height:145px;border-radius:10px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ffd23f'/%3E%3Cpath d='M12.5 9.5v13l10-6.5z' fill='%23101820'/%3E%3C/svg%3E") center bottom 8px/32px no-repeat}

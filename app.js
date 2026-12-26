@@ -3,6 +3,7 @@
   "use strict";
   const $ = s => document.querySelector(s);
   const esc = v => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const film = c => /\.mp4$/i.test(c.url);   // 영상 카드: «영상 보기»로 적고, 그림을 눌러도 재생된다
 
   fetch("portfolio.json").then(r => r.json()).then(P => {
     $("#owner").textContent = P.owner;
@@ -22,7 +23,7 @@
                ["구현 기능", (c.detail.features || []).join(" / ")], ["검증 결과", c.detail.verification], ["측정된 업무 효과", c.detail.effect], ["현재 상태", c.detail.status]]
               .filter(x => x[1]).map(x => `<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join("")}</dl></details>` : ""}
           <div class="ai">${(c.ai || []).map(a => `<span>${esc(a)}</span>`).join("")}</div>
-          ${c.url ? `<a class="go" href="${esc(c.url)}" target="_blank" rel="noopener">써 보기 →</a>` : ""}
+          ${c.url ? `<a class="go${film(c) ? " film" : ""}" href="${esc(c.url)}" target="_blank" rel="noopener">${film(c) ? "영상 보기" : "써 보기"} →</a>` : ""}
         </div>
       </article>` : `
       <article class="card empty"><div class="noimg">${i + 1}주</div>
