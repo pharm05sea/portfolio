@@ -1,18 +1,20 @@
 :root {
-  --bg: #f6f7f9; --panel: #fff; --ink: #14171c; --body: #3a404b; --dim: #7c838f; --line: #e3e6eb;
-  --accent: #4f46e5; --accent-soft: #eef0ff; --warn: #b26a00; --warn-soft: #fdf3e3;
+  --bg: #edf0f4; --panel: #fff; --ink: #101820; --body: #1f2933; --dim: #3f4b58; --line: #c5ced8;
+  --navy: #101820; --yellow: #ffd23f; --yellow-soft: #fff0b8;   /* 9주 영상과 같은 남색 · 노랑 */
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--body); line-height: 1.6;
   font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 #app { max-width: 980px; margin: 0 auto; padding: 28px 16px 56px; }
-.hero { padding: 8px 0 22px; }
-.badge { display: inline-block; font-size: 12px; font-weight: 800; color: var(--accent); background: var(--accent-soft);
+.hero { padding: 24px 22px 22px; margin-bottom: 16px; border-radius: 14px; background: var(--navy); color: #fff; }
+.hero h1 { color: #fff; }
+.hero .muted { color: #dbe2ea; }
+.badge { display: inline-block; font-size: 12px; font-weight: 800; color: var(--navy); background: var(--yellow);
   padding: 4px 10px; border-radius: 999px; }
 h1 { font-size: 30px; color: var(--ink); letter-spacing: -.8px; line-height: 1.25; margin: 10px 0 8px; }
 .muted { color: var(--dim); }
 .jump { display: flex; gap: 14px; margin-top: 12px; font-size: 14px; font-weight: 700; }
-.jump a { color: var(--accent); text-decoration: none; }
+.jump a { color: var(--yellow); text-decoration: none; }
 .cards { display: grid; grid-template-columns: 1fr; gap: 14px; }
 @media (min-width: 720px) { .cards { grid-template-columns: 1fr 1fr; } }
 .card { display: grid; grid-template-columns: 116px 1fr; gap: 14px; background: var(--panel); border: 1px solid var(--line);
@@ -21,26 +23,27 @@ h1 { font-size: 30px; color: var(--ink); letter-spacing: -.8px; line-height: 1.2
   border: 1px solid var(--line); background: #eef0f3; }
 .noimg { display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--dim); }
 .card.empty { opacity: .6; border-style: dashed; }
-.wk { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: .06em; }
+.wk { display: inline-block; font-size: 13px; line-height: 1.5; font-weight: 800; color: var(--navy); background: var(--yellow); padding: 1px 8px; border-radius: 5px; }
 .card h3 { margin: 2px 0 4px; font-size: 17px; color: var(--ink); }
 .line { margin: 0 0 8px; font-size: 13.5px; }
-.judge { font-size: 13px; background: var(--warn-soft); color: #6b4a10; border-radius: 8px; padding: 7px 9px; }
-.judge b { display: block; font-size: 11px; color: var(--warn); margin-bottom: 2px; }
+.judge { font-size: 13px; background: var(--yellow-soft); color: var(--ink); border-radius: 8px; padding: 7px 9px; }
+.judge b { display: block; font-size: 13px; font-weight: 800; margin-bottom: 2px; }
 .ai { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
-.ai span { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: #f1f2f4; color: var(--body); }
-.go { font-size: 13px; font-weight: 800; color: var(--accent); text-decoration: none; }
+.ai span { font-size: 12px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: #e3e8ee; color: var(--body); }
+.go { display: inline-block; font-size: 13px; font-weight: 800; color: #fff; background: var(--navy); padding: 6px 12px; border-radius: 8px; text-decoration: none; }
+.go:hover { background: #2b3b4b; }
 .go.off { color: var(--dim); font-weight: 600; }
 .proposal { margin-top: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 18px; }
-.proposal .label { font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: .06em; }
+.proposal .label { font-size: 12px; font-weight: 800; color: var(--navy); letter-spacing: .06em; }
 .proposal h2 { font-size: 22px; color: var(--ink); margin: 6px 0 8px; letter-spacing: -.4px; }
-.proposal .ask { font-size: 16px; font-weight: 800; color: var(--ink); background: var(--accent-soft); border-radius: 10px; padding: 10px 12px; }
+.proposal .ask { font-size: 16px; font-weight: 800; color: var(--ink); background: var(--yellow-soft); border-radius: 10px; padding: 10px 12px; }
 .proposal h3 { font-size: 14px; color: var(--ink); margin: 16px 0 6px; }
 .proposal ul { padding-left: 18px; margin: 0; font-size: 14px; }
 .fineprint { margin-top: 20px; font-size: 12px; color: var(--dim); text-align: center; }
 
 /* 7주 — 카드 자세히(선택 필드 detail) */
 .detail{margin:8px 0;font-size:13px}
-.detail summary{cursor:pointer;color:#555}
+.detail summary{cursor:pointer;color:var(--body)}
 .detail dt{font-weight:700;margin-top:6px}
 .detail dd{margin:2px 0 0}
 
